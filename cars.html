@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoVault | Cars</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header>
+        <div class="logo">AutoVault</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a class="active" href="cars.html">Cars</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1>Our Cars</h1>
+        <p class="intro">Choose a category or search for a car by its name.</p>
+
+        <div class="search-area">
+            <input type="text" id="searchInput" placeholder="Search car name...">
+            <button onclick="searchCars()">Search</button>
+            <button class="light-button" onclick="showAllCars()">Show All</button>
+        </div>
+
+        <div class="category-links">
+            <button onclick="filterCategory('all')">All</button>
+            <button onclick="filterCategory('sedan')">Sedan</button>
+            <button onclick="filterCategory('suv')">SUV</button>
+            <button onclick="filterCategory('hatchback')">Hatchback</button>
+            <button onclick="filterCategory('sports')">Sports</button>
+        </div>
+
+        <div class="car-grid" id="carList">
+            <article class="car-card" data-name="toyota corolla" data-category="sedan">
+                <img src="https://tse3.mm.bing.net/th/id/OIP.Uozpeo0m-5TotK03F7HRngHaE8?r=0&pid=Api&h=220&P=0" alt="Toyota Corolla">
+                <h3>Toyota Corolla</h3><p>Category: Sedan</p><p class="price">PKR 60 - 75 Lakh</p>
+            </article>
+            <article class="car-card" data-name="honda civic" data-category="sedan">
+                <img src="https://goldrateinpak.com/wp-content/uploads/2023/05/Honda-Civic-Price-in-Pakistan-1024x566.png" alt="Honda Civic">
+                <h3>Honda Civic</h3><p>Category: Sedan</p><p class="price">PKR 85 - 1 Crore</p>
+            </article>
+            <article class="car-card" data-name="hyundai tucson" data-category="suv">
+                <img src="https://cache3.pakwheels.com/system/car_generation_pictures/8720/original/Cover.jpg?1745488440" alt="Hyundai Tucson">
+                <h3>Hyundai Tucson</h3><p>Category: SUV</p><p class="price">PKR 80 - 95 Lakh</p>
+            </article>
+            <article class="car-card" data-name="kia sportage" data-category="suv">
+                <img src="https://www.gari.pk/images/new/cars/2025-02/2952_1_11451.jpg" alt="Kia Sportage">
+                <h3>Kia Sportage</h3><p>Category: SUV</p><p class="price">PKR 75 - 90 Lakh</p>
+            </article>
+            <article class="car-card" data-name="toyota vitz" data-category="hatchback">
+                <img src="https://www.gari.pk/images/new/cars/2022-05/1983_1_48208.jpg" alt="Suzuki Swift">
+                <h3>Toyota Vitz</h3><p>Category: Hatchback</p><p class="price">PKR 45 - 50 Lakh</p>
+            </article>
+            <article class="car-card" data-name="porsche 911" data-category="sports">
+                <img src="https://static1.topspeedimages.com/wordpress/wp-content/uploads/jpg/202208/new-porsche-911-gt3--13.jpg" alt="Porsche 911">
+                <h3>Porsche 911</h3><p>Category: Sports</p><p class="price">PKR 10 - 15 Crore</p>
+            </article>
+            <article class="car-card" data-name="mercedes-benz e class" data-category="sedan">
+                <img src="https://imgcdn.zigwheels.my/large/gallery/exterior/17/107/mercedes-benz-e-class-front-cross-side-view-171818.jpg" alt="Mercedes-Benz E Class">
+                <h3>Mercedes-Benz E Class</h3><p>Category: Sedan</p><p class="price">PKR 4.5 - 6 Crore</p>
+            </article>
+            <article class="car-card" data-name="mercedes-benz s class" data-category="sedan">
+                <img src="https://asset.autocarindia.com/static/news/images/20260129_162027_2d180406.jpg" alt="Mercedes-Benz S Class">
+                <h3>Mercedes-Benz S Class</h3><p>Category: Sedan</p><p class="price">PKR 10 - 15 Crore</p>
+            </article>
+             <article class="car-card" data-name="mercedes-benz suv" data-category="suv">
+                <img src="https://static1.topspeedimages.com/wordpress/wp-content/uploads/2023/12/resize_2023_mercedesbenz_glc300_10-source.jpg" alt="Mercedes-Benz SUV">
+                <h3>Mercedes-Benz SUV </h3><p>Category: SUV</p><p class="price">PKR 6 - 8 Crore</p>
+            </article>
+             <article class="car-card" data-name="toyota aqua" data-category="hatchback">
+                <img src="https://blogpakistan.pk/wp-content/uploads/2023/03/Toyota-AQUA-2023-image-1024x576.jpg" alt="Toyota Aqua">
+                <h3>Toyota Aqua </h3><p>Category: Hatchback</p><p class="price">PKR 40 - 45 Lakh</p>
+            </article>
+            <article class="car-card" data-name="bmw m4" data-category="sedan">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.hbwrPp-rzaOvBSh569ONJgHaE8?r=0&pid=Api&h=220&P=0" alt="BMW M4">
+                <h3>BMW M4 </h3><p>Category: Sedan</p><p class="price">PKR 8 - 10 Crore</p>
+            </article>
+            <article class="car-card" data-name="audi a6" data-category="sedan">
+                <img src="https://images.dealer.com/ddc/vehicles/2025/Audi/A6/Sedan/color/Arkona%20White-Z9Z9-248,249,247-640-en_US.jpg" alt="Audi A6">
+                <h3>Audi A6 </h3><p>Category: Sedan</p><p class="price">PKR 5 - 6 Crore</p>
+            </article>
+            <article class="car-card" data-name="ferrari amalfi" data-category="sports">
+                <img src="https://media.luxe.digital/ferrari-price-list-amalfi-luxe-digital-1280.jpg" alt="Ferrari Amalfi ">
+                <h3>Ferrari Amalfi  </h3><p>Category: Sports </p><p class="price">PKR 7.5 - 9 Crore</p>
+            </article>
+             <article class="car-card" data-name="suzuki swift" data-category="hatchback">
+                <img src="https://autogaleria.pl/content/uploads/2023/10/2023-suzuki-swift-concept.webp" alt="Suzuki Swift">
+                <h3>Suzuki Swift</h3><p>Category: Hatchback </p><p class="price">PKR 45 - 50 Lakh</p>
+            </article>
+            <article class="car-card" data-name="nissan Dayz" data-category="hatchback">
+                <img src="https://static.wixstatic.com/media/df94be_ae2a9ca0c77041e590d7c9a9d8887bd0~mv2.jpg/v1/fill/w_980,h_735,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/df94be_ae2a9ca0c77041e590d7c9a9d8887bd0~mv2.jpg" alt="Nissan Dayz">
+                <h3> Nissan Dayz</h3><p>Category: Hatchback </p><p class="price">PKR 40 - 48 Lakh</p>
+            </article>
+            <article class="car-card" data-name="lamborghini urus" data-category="suv">
+                <img src="https://cache3.pakwheels.com/system/car_generation_pictures/7504/original/Lambo-urus.jpg?1768565078" alt="Lamborghini Urus">
+                <h3> Lamborghini Urus</h3><p>Category: SUV </p><p class="price">PKR 20 - 25 Crore</p>
+            </article>
+             <article class="car-card" data-name="toyota fortuner" data-category="suv">
+                <img src="https://cache4.pakwheels.com/system/car_generation_pictures/16708/original/Cover.jpg?1768980200" alt="Toyota Fortuner">
+                <h3> Toyota Fortuner</h3><p>Category: SUV </p><p class="price">PKR 1.2 - 2 Crore</p>
+            </article>
+            <article class="car-card" data-name="chevrolet corvette c8" data-category="sports">
+                <img src="https://miragerentcar.com/storage/673/2.jpg" alt="Chevrolet Corvette sports car">
+                <h3>Chevrolet Corvette C8</h3><p>Category: Sports</p><p class="price">PKR 15 - 20 Crore</p>
+            </article>
+            <article class="car-card" data-name="mclaren 720s" data-category="sports">
+                <img src="https://www.topgear.com/sites/default/files/images/cars-road-test/2017/07/9329ff07c91832786835b0ce9c5c75fe/rh_720sweb-10.jpg" alt="McLaren-style supercar">
+                <h3>McLaren 720S</h3><p>Category: Sports</p><p class="price">PKR 18 - 22 Crore</p>
+            </article>
+            <article class="car-card" data-name="nissan gt-r" data-category="sports">
+                <img src="https://img.pcauto.com/model/images/touPic/th/Nissan-GT-R_1317.png" alt="Nissan GT-R style sports car">
+                <h3>Nissan GT-R</h3><p>Category: Sports</p><p class="price">PKR 10 - 13 Crore</p>
+            </article>
+            <article class="car-card" data-name="lamborghini huracan" data-category="sports">
+                <img src="https://static1.topspeedimages.com/wordpress/wp-content/uploads/jpg/202209/lamborghini-huracan--4.jpg" alt="Lamborghini-style sports car">
+                <h3>Lamborghini Huracan</h3><p>Category: Sports</p><p class="price">PKR 20 - 25 Crore</p>
+            </article>
+            <article class="car-card" data-name="honda fit" data-category="hatchback">
+                <img src="https://cars.usnews.com/pics/size/0x0/images/Auto/izmo/i81545392/2019_honda_fit_angularfront.jpg" alt="Compact hatchback car">
+                <h3>Honda Fit</h3><p>Category: Hatchback</p><p class="price">PKR 35 - 50 Lakh</p>
+            </article>
+            <article class="car-card" data-name="volkswagen golf gti" data-category="hatchback">
+                <img src="https://autoimage.capitalone.com/stock-media/chrome/2026-Volkswagen-Golf_GTI-Autobahn-0E0E-cc_2026VWC231982428_01_2100_0E0E.png?width=640&height=480" alt="Volkswagen Golf GTI style hatchback">
+                <h3>Volkswagen Golf GTI</h3><p>Category: Hatchback</p><p class="price">PKR 50 -60 LAKH</p>
+            </article>
+            <article class="car-card" data-name="toyota land cruiser" data-category="suv">
+                <img src="https://img.autocarindia.com/model/uploads/modelimages/Toyota-Land-Cruiser-260720241308.jpg?w=697&h=460&q=75&c=1" alt="Toyota Land Cruiser style SUV">
+                <h3>Toyota Land Cruiser</h3><p>Category: SUV</p><p class="price">PKR 10 - 11 Crore</p>
+            </article>
+        </div>
+        <p id="noResults" class="center" hidden>No cars found. Try another name.</p>
+    </main>
+
+    <footer><p>&copy; 2026 AutoVault. Website Project.<br>
+        IF YOU WANT TO BUY A CAR CONTACT THE DEALER </p></footer>
+</body>
+</html>
