@@ -1,4 +1,3 @@
-// Search cars by name
 function searchCars() {
     let searchValue = document.getElementById("searchInput").value.toLowerCase().trim();
     let cars = document.querySelectorAll(".car-card");
@@ -18,7 +17,6 @@ function searchCars() {
     document.getElementById("noResults").hidden = found !== 0;
 }
 
-// Filter cars by category
 function filterCategory(category) {
     let cars = document.querySelectorAll(".car-card");
     let found = 0;
@@ -38,13 +36,11 @@ function filterCategory(category) {
     document.getElementById("noResults").hidden = found !== 0;
 }
 
-// Show all cars again
 function showAllCars() {
     document.getElementById("searchInput").value = "";
     filterCategory("all");
 }
 
-// Simple contact form response (does not send an email)
 let contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
@@ -56,9 +52,6 @@ if (contactForm) {
     });
 }
 
-
-// Car specifications shown when a visitor clicks a car card.
-// Figures are approximate and can vary by model year and variant.
 const carSpecifications = {
     "Toyota Corolla": {
         engine: "1.6L or 1.8L petrol",
@@ -222,16 +215,6 @@ const carSpecifications = {
         drivetrain: "Front-wheel drive or all-wheel drive",
         seats: "5"
     },
-    "Toyota Vitz": {
-        engine: "1.2L petrol",
-        average: "Approx. 14-18 km/L",
-        mileage: "Depends on the individual car's usage and condition",
-        transmission: "Manual or CVT automatic",
-        fuel: "Petrol",
-        drivetrain: "Front-wheel drive",
-        seats: "5"
-    }
-    ,
     "Chevrolet Corvette C8": {
         engine: "6.2L naturally aspirated V8 petrol",
         average: "Approx. 7-10 km/L",
@@ -294,11 +277,235 @@ const carSpecifications = {
         fuel: "Petrol or diesel (variant dependent)",
         drivetrain: "Four-wheel drive",
         seats: "5-7 (variant dependent)"
-    }
+    },
 
+    "Honda City": {
+        engine: "1.2L or 1.5L petrol",
+        average: "Approx. 13-17 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "CVT automatic or manual",
+        fuel: "Petrol",
+        drivetrain: "Front-wheel drive",
+        seats: "5"
+    },
+    "Toyota Yaris": {
+        engine: "1.3L or 1.5L petrol",
+        average: "Approx. 13-16 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "Manual or CVT automatic",
+        fuel: "Petrol",
+        drivetrain: "Front-wheel drive",
+        seats: "5"
+    },
+    "Hyundai Elantra": {
+        engine: "2.0L petrol",
+        average: "Approx. 11-14 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "6-speed automatic",
+        fuel: "Petrol",
+        drivetrain: "Front-wheel drive",
+        seats: "5"
+    },
+    "Toyota Camry": {
+        engine: "2.5L petrol or 2.5L hybrid (variant dependent)",
+        average: "Approx. 10-18 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "8-speed automatic or e-CVT",
+        fuel: "Petrol or hybrid",
+        drivetrain: "Front-wheel drive",
+        seats: "5"
+    },
+    "Honda Accord": {
+        engine: "1.5L turbo petrol or 2.0L hybrid (variant dependent)",
+        average: "Approx. 10-14 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "CVT automatic",
+        fuel: "Petrol or hybrid",
+        drivetrain: "Front-wheel drive",
+        seats: "5"
+    },
+    "BMW 5 Series": {
+        engine: "Engine varies by model and year",
+        average: "Approx. 9-13 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "8-speed automatic",
+        fuel: "Petrol, diesel or plug-in hybrid",
+        drivetrain: "Rear-wheel drive or all-wheel drive",
+        seats: "5"
+    },
+    "Mercedes-Benz C Class": {
+        engine: "1.5L or 2.0L turbo petrol (variant dependent)",
+        average: "Approx. 10-14 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "9-speed automatic",
+        fuel: "Petrol or diesel (variant dependent)",
+        drivetrain: "Rear-wheel drive or all-wheel drive",
+        seats: "5"
+    },
+    "Suzuki Jimny": {
+        engine: "1.5L petrol",
+        average: "Approx. 11-14 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "5-speed manual or 4-speed automatic",
+        fuel: "Petrol",
+        drivetrain: "Four-wheel drive",
+        seats: "4"
+    },
+    "Kia Sorento": {
+        engine: "2.5L petrol or 2.2L diesel (variant dependent)",
+        average: "Approx. 8-12 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "Automatic",
+        fuel: "Petrol or diesel",
+        drivetrain: "Front-wheel drive or all-wheel drive",
+        seats: "7"
+    },
+    "Toyota Prado": {
+        engine: "2.7L petrol or 2.8L diesel (variant dependent)",
+        average: "Approx. 7-11 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "Automatic",
+        fuel: "Petrol or diesel",
+        drivetrain: "Four-wheel drive",
+        seats: "7"
+    },
+    "Honda HR-V": {
+        engine: "1.5L petrol or 1.5L hybrid (variant dependent)",
+        average: "Approx. 12-16 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "CVT automatic",
+        fuel: "Petrol or hybrid",
+        drivetrain: "Front-wheel drive or all-wheel drive",
+        seats: "5"
+    },
+    "MG HS": {
+        engine: "1.5L turbo petrol",
+        average: "Approx. 9-12 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "7-speed dual-clutch automatic",
+        fuel: "Petrol",
+        drivetrain: "Front-wheel drive",
+        seats: "5"
+    },
+    "BMW X5": {
+        engine: "3.0L turbo petrol or diesel (variant dependent)",
+        average: "Approx. 7-11 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "8-speed automatic",
+        fuel: "Petrol, diesel or plug-in hybrid",
+        drivetrain: "All-wheel drive",
+        seats: "5 (7 in some versions)"
+    },
+    "Suzuki Alto": {
+        engine: "660cc petrol",
+        average: "Approx. 18-24 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "Manual or AGS automatic",
+        fuel: "Petrol",
+        drivetrain: "Front-wheel drive",
+        seats: "4"
+    },
+    "Suzuki Cultus": {
+        engine: "1.0L petrol",
+        average: "Approx. 16-20 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "Manual or AGS automatic",
+        fuel: "Petrol",
+        drivetrain: "Front-wheel drive",
+        seats: "5"
+    },
+    "Suzuki Wagon R": {
+        engine: "660cc or 1.0L petrol (variant dependent)",
+        average: "Approx. 17-22 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "Manual or automatic",
+        fuel: "Petrol",
+        drivetrain: "Front-wheel drive",
+        seats: "4-5 (variant dependent)"
+    },
+    "Toyota Passo": {
+        engine: "1.0L petrol",
+        average: "Approx. 17-21 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "CVT automatic",
+        fuel: "Petrol",
+        drivetrain: "Front-wheel drive",
+        seats: "5"
+    },
+    "Hyundai i20": {
+        engine: "1.2L petrol",
+        average: "Approx. 14-18 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "Manual or automatic",
+        fuel: "Petrol",
+        drivetrain: "Front-wheel drive",
+        seats: "5"
+    },
+    "Mini Cooper": {
+        engine: "1.5L turbo 3-cylinder petrol",
+        average: "Approx. 11-15 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "7-speed dual-clutch automatic",
+        fuel: "Petrol",
+        drivetrain: "Front-wheel drive",
+        seats: "4"
+    },
+    "Ford Mustang GT": {
+        engine: "5.0L naturally aspirated V8 petrol",
+        average: "Approx. 6-9 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "6-speed manual or 10-speed automatic",
+        fuel: "Petrol",
+        drivetrain: "Rear-wheel drive",
+        seats: "4"
+    },
+    "Chevrolet Camaro": {
+        engine: "2.0L turbo or 6.2L V8 petrol (variant dependent)",
+        average: "Approx. 6-10 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "Manual or automatic (variant dependent)",
+        fuel: "Petrol",
+        drivetrain: "Rear-wheel drive",
+        seats: "4"
+    },
+    "Audi R8": {
+        engine: "5.2L naturally aspirated V10 petrol",
+        average: "Approx. 5-8 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "7-speed dual-clutch automatic",
+        fuel: "Petrol",
+        drivetrain: "Rear-wheel drive or quattro all-wheel drive",
+        seats: "2"
+    },
+    "Aston Martin Vantage": {
+        engine: "4.0L twin-turbo V8 petrol",
+        average: "Approx. 6-9 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "8-speed automatic",
+        fuel: "Petrol",
+        drivetrain: "Rear-wheel drive",
+        seats: "2"
+    },
+    "Toyota GR Supra": {
+        engine: "2.0L turbo 4-cylinder or 3.0L turbo inline-six",
+        average: "Approx. 8-12 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "8-speed automatic or manual (variant dependent)",
+        fuel: "Petrol",
+        drivetrain: "Rear-wheel drive",
+        seats: "2"
+    },
+    "Mazda MX-5": {
+        engine: "2.0L petrol",
+        average: "Approx. 12-16 km/L",
+        mileage: "Depends on the individual car's usage and condition",
+        transmission: "6-speed manual or automatic",
+        fuel: "Petrol",
+        drivetrain: "Rear-wheel drive",
+        seats: "2"
+    }
 };
 
-// Make every car box clickable and display its specifications.
 document.querySelectorAll(".car-card").forEach(function(car) {
     car.style.cursor = "pointer";
 
@@ -322,5 +529,14 @@ document.querySelectorAll(".car-card").forEach(function(car) {
         } else {
             alert("Specifications for " + carName + " are not available yet.");
         }
+    });
+});
+
+document.querySelectorAll(".car-card img").forEach(function(img) {
+    img.addEventListener("error", function() {
+        let card = img.closest(".car-card");
+        let category = (card && card.getAttribute("data-category")) || "sedan";
+        img.onerror = null;
+        img.src = "images/placeholder-" + category + ".svg";
     });
 });
